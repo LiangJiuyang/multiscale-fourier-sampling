@@ -1,0 +1,51 @@
+{
+  "all_pass": true,
+  "job": "7213694",
+  "formal_windows": 144,
+  "pilot_windows": 24,
+  "profile_windows": 20,
+  "accuracy_cases": 8,
+  "force_cases": 26,
+  "force_comparisons": 29,
+  "pressure_cases": 2,
+  "moving_cases": 2,
+  "binary_sha256": "ba197b83df068438c5a8d976125f24a2b3ad2a7157254da9e728a1df726d7011",
+  "archive_sha256": "68942088464b118816abfa8b74470c4e417f7e55cf00320e96ccc587851b8323",
+  "prepared_sha256": "b5f661b1663cfedfed42e2fba03bbf170934f2cd2072f13bf1cb7a2c31398049",
+  "source_inventory_sha256": "58a8b2e168e481f61afe2b0804ce95a4e9cb9f8ceb27f217677f24a44d15e595",
+  "manifest_sha256": "2d380a050107202ece19c1453d5e12242aab3a23f07a3f8bb2b08992498d4f58",
+  "complete_sha256": "4c1bd771fb3d1d3299b6741f11bc56de47f8242bc1ee4cfaba04d21569c7243f",
+  "helper_sha256": "67ea4c83c9215a7a972673c24fe1810e1044c581ef909c32a16b5c1f85148c0a",
+  "outputs": {
+    "test/rbdmk/multi_node_hotspots_2026-10-10.md": "cba46f854d10855fdde1debb2a7e6559aff11855796a4826e803517cba3abb11",
+    "test/rbdmk/multi_node_hotspots_2026-10-10.json": "c51734bc4f912f5313039012d0f9e26867974f147607f46d4437f168bde249c3",
+    "test/rbdmk/multi_node_hotspots_2026-10-10.csv": "e781591fc82339dbc8c9debb5296decb4aefe6996eb228e72c40e0d7dc376e5f"
+  },
+  "original_generated_outputs": {
+    "test/rbdmk/multi_node_hotspots_2026-10-10.md": "449f465478620c0fcadd7b3b82c16732488d4d00e28187f42077d7ea760b439c",
+    "test/rbdmk/multi_node_hotspots_2026-10-10.json": "e03b0867748c60cf937acefe115bdaac682b0e0ab240dc6293367cff7fa4f048",
+    "test/rbdmk/multi_node_hotspots_2026-10-10.csv": "e781591fc82339dbc8c9debb5296decb4aefe6996eb228e72c40e0d7dc376e5f"
+  },
+  "audit_implementation": {
+    "original": "test/rbdmk/multi_node_hotspots/audit.py",
+    "original_sha256": "f4002049a5e645c11330d8dfc3ac417c43c9d6c1dc63f22a7a6799b23080e4ee",
+    "corrected": "test/rbdmk/multi_node_hotspots_audit_corrected.py",
+    "corrected_sha256": "d53e5f68c8820d0289b738079d8d1a4ee3b2c6dd961fedf16a1713efef9cdd33",
+    "correction_record": "test/rbdmk/build-multi-node-hotspots/audit-parser-correction.json",
+    "correction_record_sha256": "095ba49d83f12a27629183fa41f3aa3db27aab584fca49ce998611bd91773556",
+    "independent_review_passed": true,
+    "changes": [
+      {
+        "before": "r'^neigh_modify every 1 delay 0 check no$'",
+        "after": "r'^neigh_modify delay 0 every 1 check no$'",
+        "reason": "Match the exact frozen moving input command and raw log order; every=1 delay=0 check=no unchanged."
+      }
+    ],
+    "numerical_criteria_unchanged": true,
+    "frozen_protocol_unchanged": true
+  },
+  "independent_raw_review": {
+    "timing": "implement_pair_simd: all 144 raw loops, six paired contrasts and confidence intervals agree.",
+    "numerical": "implement_tree_overlap: 29 force comparisons and eight raw scalar MSE/variance cases agree."
+  }
+}

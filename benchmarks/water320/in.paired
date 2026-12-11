@@ -1,0 +1,205 @@
+# HOW MANY BATCHES REPRODUCE THE CORRECT DYNAMIC PROPERTIES?  --  SPC/E WATER
+#
+# Spec: docs/superpowers/specs/2026-08-14-md-dynamics-validation-design.md
+#
+# Derived from in.varacc, with three deliberate differences:
+#
+#   1. IT DRIVES RBDMK.  in.varacc handles pppm|rbe|esp only.  One deck for all
+#      four solvers so the model, the thermostat, the timestep and the initial
+#      condition are byte-identical across arms and ONLY the k-space solver
+#      differs -- which is the entire basis for attributing a difference in D to
+#      the solver.
+#
+#   2. PRESSURE IS GONE, from every arm including the deterministic ones.
+#      `kspace_style rbdmk` hard-errors on any virial request, so `press` is not
+#      measurable for RBDMK at any batch size.  `uncompute thermo_press` runs for
+#      ALL methods, not just rbdmk: if only the rbdmk arm dropped it, the arms
+#      would differ in their compute set as well as in their solver and the
+#      comparison would no longer be apples-to-apples.  in.varacc measured press
+#      on purpose (it never ran rbdmk); this deck cannot, and says so rather than
+#      quietly leaving a zero column.
+#
+#   3. PER-SPECIES MSD.  D_O is the decision variable (section 4 of the spec);
+#      the whole-system MSD of in.mdacc mixes H, whose SHAKE-constrained motion
+#      is not an independent transport channel.
+#
+# sigma^2 IS KNOWN IN ADVANCE, not fitted.  At alpha = 0.0680938 (= g_ewald^2 for
+# rc=10, tol=1e-4, PPPM's own tuned value) on 20 converged configurations:
+#
+#     L=80  (51,345 at):   c_rbe = 832.75 +/- 3.86    c_near = 3423.3 +/- 18.6
+#     L=160 (410,763 at):  c_rbe = 6678.2 +/- 13.0    c_near = 3410.6 +/-  6.1
+#
+# so sigma^2 = c_rbe/P for RBE, and c_far/pF + gamma(n)/pN for RBDMK with
+# gamma(3,4,5,6) = 1235, 443, 117.5, 22.8 and c_far = 16.4.  The ladders in the
+# spec are placed on sigma^2, NOT on batch size, because a matched-p comparison
+# between these two estimators measures nothing (all-in-one section 9c.4).
+#
+# ALPHA IS RE-READ FROM THE PPPM LOG, NEVER TRUSTED.  c_rbe ~ alpha^3.1, so 11%
+# in alpha is 39% in variance.  The pppm arm prints its g_ewald; that value
+# squared is what the rbe arms must be given.
+#
+#   lmp -in in.dynacc_water -v method pppm  -v tdamp 100 -v outtag w_pppm_t100
+#   lmp -in in.dynacc_water -v method esp   -v tdamp 100 -v outtag w_esp_t100
+#   lmp -in in.dynacc_water -v method rbe   -v P 400  -v tdamp 100 -v outtag w_rbe_P400_t100
+#   lmp -in in.dynacc_water -v method rbdmk -v pF 100 -v pN 200 -v headn 4 \
+#                                           -v tdamp 100 -v outtag w_dmk_p200_t100
+
+variable dfile   index frame400.data
+variable L       index 80
+variable method  index pppm          # pppm | esp | rbe | rbdmk
+variable rcut    index 10.0          # real-space cutoff, Coulomb AND LJ
+variable commcut index 14.0          # ghost cutoff; must be >= rdf cutoff + skin
+variable acc     index 1.0e-4        # PPPM/ESP tolerance, and rbdmk's eps
+variable alpha   index 0.0680938     # = g_ewald^2 at rcut=10, acc=1e-4 (MEASURED)
+variable P       index 400           # RBE batch size
+variable pF      index 100           # RBDMK far batch
+variable pN      index 200           # RBDMK near (tail) batch
+variable headn   index 4             # RBDMK deterministic head half-width
+# Ablations (2026-10-05). head off omits `head` -> PURE sampling of the whole near
+# field with batch pN. tail off -> head exact, near tail DROPPED (biased truncation).
+# Separate on/off switches, not a headn sentinel: LAMMPS `if` errors on string-vs-number.
+variable head    index on            # RBDMK deterministic head: on (headn) | off (none)
+variable tail    index on            # RBDMK near tail: on (sampled) | off (dropped)
+variable npl     index 200           # RBDMK n_per_leaf -> depth -> h_leaf
+variable tdamp   index 100.0         # Nose-Hoover coupling, fs.  SWEPT: 5 and 100
+# In-run stochastic force-variance diagnostic (md_2.md Stage 1).  OFF by default, so
+# every measurement taken before it existed remains reproducible from this deck.
+# kvar = 0 omits the fix ENTIRELY rather than idling it: a fix present but never
+# computed still trips LAMMPS' thermo-compatibility check when thermo references it,
+# and an absent fix is the stronger no-perturbation control besides.
+variable kvar    index 0             # 0 = off; >0 = Nevery for the diagnostic
+variable kvnreal index 32            # realizations per snapshot
+variable eqps    index 200           # discarded; lets the heated steady state settle
+variable vacfps  index 5             # VACF window
+variable prodps  index 1000          # production
+variable seed    index 20260814
+variable outtag  index dyn
+
+units           real
+atom_style      full
+boundary        p p p
+bond_style      harmonic
+angle_style     harmonic
+read_data       ${dfile}
+
+# nz = 4 root cubes per axis, so rc_root = L/4.  With npl=200 this puts the tree
+# depth at 1 for L=80 and 2 for L=160, i.e. h_leaf = 10 A at BOTH sizes -- and
+# h_leaf MUST equal the residual pair cutoff, which is the commensurability
+# constraint `pair cutoff == rc_root * 2^-depth`.
+variable        rcroot equal ${L}/4.0
+
+# ESP and RBDMK each need their OWN real-space pair style (the PSWF residual and
+# the dyadic difference-kernel residual respectively); PPPM and RBE share the
+# erfc-based coul/long.  RBDMK uses the FUSED lj/cut/coul/rbdmk rather than
+# hybrid/overlay: identical energies to 8 digits and one neighbour walk instead of
+# two (section 7 measured hybrid/overlay 1.62x slower in Pair).  That is available
+# here only because LJ and Coulomb share the 10 A cutoff on this system.
+if "${method} == esp" then &
+  "pair_style      lj/cut/coul/esp ${rcut} ${rcut}" &
+elif "${method} == rbdmk" &
+  "pair_style      lj/cut/coul/rbdmk ${rcut} ${rcut}" &
+else &
+  "pair_style      lj/cut/coul/long ${rcut} ${rcut}"
+
+pair_coeff      1 1 0.1553 3.166
+pair_coeff      2 2 0.0 0.0
+pair_coeff      1 2 0.0 0.0
+pair_modify     mix geometric
+
+if "${method} == rbe" then &
+  "kspace_style    rbe ${alpha} ${P} 1" &
+elif "${method} == esp" &
+  "kspace_style    esp ${acc}" &
+elif "${method} == rbdmk && ${head} == off" &
+  "kspace_style    rbdmk ${acc} ${rcroot} ${npl} ${pF} ${pN}" &
+elif "${method} == rbdmk && ${tail} == off" &
+  "kspace_style    rbdmk ${acc} ${rcroot} ${npl} ${pF} ${pN} head ${headn} tail off" &
+elif "${method} == rbdmk" &
+  "kspace_style    rbdmk ${acc} ${rcroot} ${npl} ${pF} ${pN} head ${headn}" &
+else &
+  "kspace_style    pppm ${acc}"
+
+bond_coeff      1 1000.0 1.0
+angle_coeff     1 100.0  109.47
+special_bonds   lj/coul 0.0 0.0 0.0     # SPC/E has no intramolecular electrostatics
+
+# DROPPED FOR EVERY METHOD, NOT JUST RBDMK -- see the header.  This must come
+# after the kspace_style line, since that is what creates the pressure compute's
+# dependency on a virial the rbdmk solver refuses to supply.
+uncompute       thermo_press
+
+neighbor        2.0 bin
+neigh_modify    delay 0 every 1 check yes
+# compute rdf needs (rdf cutoff + skin) <= the ghost cutoff.  Widened explicitly so
+# g(r) is measured over the SAME range in every arm.
+comm_modify     cutoff ${commcut}
+
+group           oxy type 1
+group           hyd type 2
+fix             shk all shake 1.0e-6 100 0 b 1 a 1
+# dt is settable so the timestep-halving robustness check can run. NOTE the
+# step counts below are round(<ps>*1000), i.e. they assume dt = 1 fs, so a
+# caller halving dt must DOUBLE the ps arguments to keep the physical duration
+# -- and D from dynacc_analyze must then be rescaled, since it also assumes
+# step*1e-3 = ps.
+variable        dt      index 1.0
+timestep        ${dt}
+velocity        all create 298.0 ${seed} mom yes rot yes dist gaussian
+fix             ens all nvt temp 298.0 298.0 ${tdamp}
+
+# ---- stage 1: equilibrate AT THIS NOISE LEVEL -------------------------------
+# A stochastic force drives the system to a hotter steady state; that transient
+# must not enter the averages.  Discarded regardless of how short it looks.
+variable        neq equal round(${eqps}*1000)
+thermo_style    custom step temp pe ke etotal ecoul elong
+thermo_modify   norm no
+thermo          ${reportstride}
+thermo_modify flush yes
+reset_timestep  ${eqstart}
+run             ${neq}
+
+# ---- stage 2: VACF, oxygens, single time origin -----------------------------
+reset_timestep ${vacstart}
+compute         vacf oxy vacf
+variable        nvacf equal round(${vacfps}*1000)
+fix             fv all ave/time 1 1 1 c_vacf[4] file ${outtag}.vacf mode scalar
+run             ${nvacf}
+unfix           fv
+uncompute       vacf
+
+# ---- stage 3: production -- g(r), MSD, thermodynamics -----------------------
+reset_timestep ${prodstart}
+compute         rdf all rdf 200 1 1 1 2 2 2 cutoff 10.0
+compute         msdO oxy msd com yes
+compute         msdH hyd msd com yes
+variable        nprod equal round(${prodps}*1000)
+# ceil() not round(): a bare nprod/1000 is a FLOAT and fix ave/time rejects a
+# non-integer Nrepeat, while ceil also floors the result at 1 for smoke runs.
+variable        nrep  equal ceil(${nprod}/1000)
+
+# `P` is the RBE batch size, so the thermodynamic variables are Tk / Ep / Ec.
+# Defining `variable P equal ...` here would silently clobber a command-line batch.
+variable        Tk equal temp
+variable        Ep equal pe
+variable        Ec equal ecoul+elong
+
+fix             frdf all ave/time 100 ${nrep} ${nprod} c_rdf[*] file ${outtag}.rdf mode vector
+# MSD every 100 steps, unaveraged: D comes from the SLOPE, so the series must be
+# kept, not time-averaged into a single number.
+fix             fmsd all ave/time 100 1 100 c_msdO[4] c_msdH[4] file ${outtag}.msd
+fix             fth  all ave/time 10 ${nrep} ${nprod} v_Tk v_Ep v_Ec file ${outtag}.therm
+# Per-step trace for the temperature/energy STANDARD DEVIATION, which section 9b.4
+# found to be the sensitive channel while the MEAN passed inspection.
+fix             ftr  all ave/time 100 1 100 v_Tk v_Ep v_Ec file ${outtag}.trace
+
+if "${kvar} > 0" then &
+  "fix             kv all kspace/variance ${kvar} ${kvnreal}"
+
+thermo_style    custom step temp pe ke etotal ecoul elong c_msdO[4] cpu
+thermo          ${reportstride}
+thermo_modify   flush yes
+dump            psave all custom ${pstride} ${snapfile} id x y z vx vy vz ix iy iz
+dump_modify     psave sort off flush yes
+run 2000
+undump psave
+print "PAIRED_WINDOW_DONE"

@@ -1,0 +1,23 @@
+{
+  "compile_command": [
+    "/usr/bin/g++",
+    "-std=c++11",
+    "-O2",
+    "-UNDEBUG",
+    "test/rbdmk/test_mpi_iallreduce_stub.cpp",
+    "src/STUBS/mpi.cpp",
+    "-o",
+    "/mnt/ceph/users/jliang/lammps-rbdmk/test/rbdmk/build-acceleration-pr/test_mpi_iallreduce_stub"
+  ],
+  "compile_exit": 0,
+  "test_exit": 0,
+  "test_stdout": "MPI Stub WARNING: Should not wait on message from self\nMPI Stub WARNING: Should not wait on message from self\nMPI_Iallreduce serial stub: 55 checks, 0 failures\n",
+  "elapsed_seconds": 0.5547362479992444,
+  "source_sha256": {
+    "test/rbdmk/test_mpi_iallreduce_stub.cpp": "9ecdd21b445c4fc1432dbf3fb440ffe800ec13d38998f2295a8d6f946210fb52",
+    "src/STUBS/mpi.cpp": "6301b60ee7b30fef588652b59ba6d8bb91ef27137d86dc035a8e085852a90d16",
+    "src/STUBS/mpi.h": "9966926d79366c5ddac34a2a3a8e18d7b8c8243a341c6901d7d23ba3f8dac975"
+  },
+  "scope": "Focused serial-stub API compatibility only; full MPI-off LAMMPS build not run",
+  "production_mpi_source_changed": false
+}

@@ -1,0 +1,11 @@
+{
+  "all_pass": true,
+  "job": "7212663",
+  "formal_windows": 216,
+  "timing_rows": 216,
+  "pilot_windows": 36,
+  "accuracy_cases": 10,
+  "force_comparisons": 31,
+  "profiles": 30,
+  "binary_sha256": "68942088464b118816abfa8b74470c4e417f7e55cf00320e96ccc587851b8323"
+}

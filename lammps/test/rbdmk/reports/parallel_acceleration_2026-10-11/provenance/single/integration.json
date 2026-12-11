@@ -1,0 +1,57 @@
+{
+  "all_pass": true,
+  "source_only": true,
+  "rebuild_required": true,
+  "candidate_binary": "/mnt/ceph/users/jliang/lammps-rbdmk/test/rbdmk/build-single-node-hotspots/binary/lmp",
+  "candidate_binary_sha256": "ba197b83df068438c5a8d976125f24a2b3ad2a7157254da9e728a1df726d7011",
+  "live_binary_built": false,
+  "source": {
+    "src/KSPACE/rbdmk.cpp": "b558d15c61d6188ba0e786f6fdf5af8834e561be092dc290eb6f7c96d7237861",
+    "src/KSPACE/rbdmk_near.cpp": "2e364cb2ad085d2a58ed4aef4229d7605a779ae78d1e473da59d173c47a43519",
+    "src/KSPACE/rbdmk_near.h": "a0d9ad8196a7c86fb4a682b612db16b08a25cf66d7ec1aa5bf28d4cb9127aabb",
+    "src/KSPACE/rbdmk_simd.h": "5e636ae2730d7ce6b5e4ac3276b68798087e56475608747697bb2fb89af38af4",
+    "src/KSPACE/pair_lj_cut_coul_rbdmk.cpp": "e0a0fc4a36c839374af0bbf8c7857878579c3bde43759623ccbd943a508311d7",
+    "src/KSPACE/pair_lj_cut_coul_rbdmk.h": "95e9ad3ba200244ccc51387737894d124571008dfa91788ac5962c08ccb99153",
+    "src/KSPACE/rbdmk_pair_simd.h": "b2bcb60e854a95f997e32ee3a9cf32d4ade61494cb362b410832a799bf505d38",
+    "test/rbdmk/test_pair_pack.cpp": "695580f4f11350d6dc5faf3dd2e732eabc3f3f9fb5c1af5e51f146fa33d3ba49",
+    "test/rbdmk/test_head_run_eval.cpp": "5ff7058bb7b68ab3d0ff52aca863bfa4d0802a60c13cdfb05d42f9b1f207f944"
+  },
+  "baseline": {
+    "src/KSPACE/rbdmk.cpp": "77b3e3731c5cd5becfe7ceb5c70533c691a791797d9a5b815196a433fed62e2f",
+    "src/KSPACE/rbdmk_near.cpp": "bc2ec72a7c4ecd5c942a5a4e05bcebbcd6111eb3476536ba69010818eb80c894",
+    "src/KSPACE/rbdmk_near.h": "e77158e35d5be0c3b56e3ee38c958247d963bb7f6af6b6fda31a95985029491e",
+    "src/KSPACE/rbdmk_simd.h": "7bcb9243b70255dc216d7377879910c3051b4dbe3b053af3a5acca3b37677a96",
+    "src/KSPACE/pair_lj_cut_coul_rbdmk.cpp": "fc2ab9e97578c67980e2542d6d4ae2264e67279a3a60b829ba05ba12fdbab422",
+    "src/KSPACE/pair_lj_cut_coul_rbdmk.h": "e8c01bfe35896ffd8cea9b6ee9ae172ad26cafbba3b44bfbf3582a7766d11845",
+    "src/KSPACE/rbdmk_pair_simd.h": "1542ead60276e683c965e5d3f17022516d9b2cca4ee32d7af514064ca36888be"
+  },
+  "backup": "/mnt/ceph/users/jliang/lammps-rbdmk/test/rbdmk/build-single-node-hotspots/integration-before",
+  "evidence": {
+    "test/rbdmk/build-staged-acceleration": {
+      "complete.json": "2121bf3cb87bfd0645097e493ac636d6fc18aaa0739a5dc4f8420e3d6a735a3b",
+      "audit-complete.json": "6926466244046a7c55c91f439627cadee43b6d539f2ab4daff7c881c5f3f2953",
+      "manifest.json": "933ef316a9f64c126da9b6cd6edf3d8a3b6900011dfaa37f61fb2d73c525992a"
+    },
+    "test/rbdmk/build-single-node-hotspots": {
+      "complete.json": "66bbff1e6b7f61ce168f65ab21b61e691627d2e0c818e071d9125827c581cd04",
+      "audit-complete.json": "5f97a7abc348f145b4f7e3c1064eda6f63479e1574e65e2b1b940018c85ba045",
+      "manifest.json": "2f6377dd9d72592b9c395f6164270b10706aba9db8c9e0340271ee7be2ee0156"
+    }
+  },
+  "supporting_files": {
+    "test/rbdmk/run_tests.sh": "58fac3d875b1bc47b0957e4efa3753a3e98d12803f76bf3423c9ac398b3a9dcd",
+    "test/rbdmk/README.md": "3fa5303ad7ab02b15472921ac8bf65e9bf1ab622c67c19e562dc9c0347763478",
+    "test/rbdmk/hotspot_controls.md": "4c3fb7e4d0fb5c72f49438b14fd1346e031a8a9a6eeab2ed7ee20340fdc38f8b"
+  },
+  "runner_before_sha256": "2cea6407f892272baa990a22f51f10dd35d9a75267b0304e6da7c8ebf78520dd",
+  "readme_before_sha256": "1b0df4280f2874338cf67a990a9cf88a297bf56003bc16c08ff7d49b5b278464",
+  "summary_outputs": {
+    "test/rbdmk/summarize_acceleration.py": "d49a3eb093432e9c98e6f6e216b421ba414092830e0c06913631e1da84465e71",
+    "test/rbdmk/acceleration_summary_2026-10-10.md": "928fb330314e6a0f7bd460dffa5226c3d552da89be146f054d936f179c18e532",
+    "test/rbdmk/acceleration_summary_2026-10-10.json": "c577cfe4479c539a4abe781753d5f18f1b132ac263b90a91e305b2b7a0c8b56d"
+  },
+  "independent_review": {
+    "passed": true,
+    "scope": "Nine integrated hashes, integration helper, runner failure/skip handling, compiler semantics and documentation reviewed independently."
+  }
+}

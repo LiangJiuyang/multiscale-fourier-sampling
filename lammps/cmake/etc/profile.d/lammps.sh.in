@@ -1,0 +1,7 @@
+# set environment for LAMMPS executables to find potential files
+if [ -z "$LAMMPS_POTENTIALS" ]
+then LAMMPS_POTENTIALS="@CMAKE_INSTALL_FULL_DATADIR@/lammps/potentials"; export LAMMPS_POTENTIALS
+fi
+if [ -z "$MSI2LMP_LIBRARY" ]
+then MSI2LMP_LIBRARY="@CMAKE_INSTALL_FULL_DATADIR@/lammps/frc_files"; export MSI2LMP_LIBRARY
+fi

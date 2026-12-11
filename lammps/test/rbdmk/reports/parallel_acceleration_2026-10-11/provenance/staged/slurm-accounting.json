@@ -1,0 +1,7 @@
+{
+  "job": "7212663",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "02:03:13",
+  "hosts": "worker[7091,7372-7374]"
+}

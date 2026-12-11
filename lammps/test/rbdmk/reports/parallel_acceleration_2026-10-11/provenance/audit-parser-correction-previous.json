@@ -1,0 +1,33 @@
+{
+  "reason": "LAMMPS echoes both ${root} and expanded numeric commands; the original parser attempted float conversion of the variable token. Phase parsing also matched separate scatter communication rows after the timer table; require and respect that table boundary.",
+  "frozen_protocols_unchanged": true,
+  "numerical_tolerances_unchanged": true,
+  "files": {
+    "single_node_hotspots": {
+      "original": "test/rbdmk/single_node_hotspots/audit.py",
+      "original_sha256": "4e8106bee2b80c4db77cda2bb4b17ed7af3130cf11bd9fad89705135537cd813",
+      "corrected": "test/rbdmk/single_node_hotspots_audit_corrected.py",
+      "corrected_sha256": "67ea4c83c9215a7a972673c24fe1810e1044c581ef909c32a16b5c1f85148c0a",
+      "changes": [
+        "Match only numeric expanded RBDMK command parameters; retain nonempty and exact expected parameter checks.",
+        "Limit all 14 required phase checks to the formal timer table before the required communication-metrics header; exclude separate multi-column message-count tables."
+      ]
+    },
+    "staged_acceleration": {
+      "original": "test/rbdmk/staged_acceleration/audit.py",
+      "original_sha256": "f704baa59e7296d7a9c8d89b522e945feab3b11a277c7d32fdd96a074359de82",
+      "corrected": "test/rbdmk/staged_acceleration_audit_corrected.py",
+      "corrected_sha256": "d122999a9bbe52b364c76ee1fd478c796061471abc3008ce4d6071ccf0e71ef8",
+      "changes": [
+        "Match only numeric expanded RBDMK command parameters; retain nonempty and exact expected parameter checks.",
+        "Require every expanded numeric command to match, rather than any.",
+        "Limit all 14 required phase checks to the formal timer table before the required communication-metrics header; exclude separate multi-column message-count tables."
+      ]
+    }
+  },
+  "independent_review": {
+    "passed": true,
+    "reviewer": "implement_pair_simd",
+    "scope": "Both full diffs: numeric expanded-parameter captures, mandatory timer/communication boundary, all 14 phases and unchanged numerical/statistical gates."
+  }
+}

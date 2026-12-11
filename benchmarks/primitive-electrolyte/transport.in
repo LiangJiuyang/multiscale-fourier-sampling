@@ -1,0 +1,48 @@
+units real
+atom_style charge
+boundary p p p
+if "${resume} == 0" then "read_data ${initial}" else "read_restart ${initial}"
+if "${resume} == 0" then "reset_timestep ${offset}"
+dielectric 78.4
+if "${arm} == mrbe" then &
+  "pair_style hybrid/overlay lj/cut 4.9393 coul/rbdmk 10.0" &
+  "pair_coeff * * lj/cut 0.1 4.4" &
+  "pair_coeff * * coul/rbdmk" &
+  "kspace_style rbdmk 1.0e-3 80 4 100 60" &
+else &
+  "pair_style lj/cut/coul/long 4.9393 10.0" &
+  "pair_coeff * * 0.1 4.4"
+if "${arm} == pppm" then "kspace_style pppm 1.0e-6"
+if "${arm} == rbe" then "kspace_style rbe 0.063393672361 ${batch} 1"
+pair_modify shift yes
+uncompute thermo_press
+neighbor 2.0 bin
+neigh_modify delay 0 every 1 check yes
+comm_modify cutoff 17.0
+timestep 1.0
+group cat type 1
+group ani type 2
+fix ensemble all nvt temp 298.0 298.0 5.0
+compute pos cat msd com yes
+compute neg ani msd com yes
+compute disp all displace/atom
+variable qdx atom q*c_disp[1]
+variable qdy atom q*c_disp[2]
+variable qdz atom q*c_disp[3]
+compute qdelta all reduce sum v_qdx v_qdy v_qdz
+compute unwrap all property/atom xu yu zu
+variable aqx atom q*c_unwrap[1]
+variable aqy atom q*c_unwrap[2]
+variable aqz atom q*c_unwrap[3]
+compute qabs all reduce sum v_aqx v_aqy v_aqz
+variable T equal temp
+fix obs all ave/time 100 1 100 v_T c_pos[4] c_neg[4] c_qdelta[1] c_qdelta[2] c_qdelta[3] c_qabs[1] c_qabs[2] c_qabs[3] file ${out}/observables.dat format " %.15g"
+dump sparse all custom 10000 ${out}/positions.traj id type xu yu zu
+dump_modify sparse sort id format float %.14g first yes
+thermo 5000
+thermo_style custom step atoms temp pe ke etotal ecoul elong
+thermo_modify flush yes norm no
+restart 100000 ${out}/state.*.restart
+print "TRANSPORT_START $(step:%.0f) $(count(cat):%.0f) $(count(ani):%.0f)"
+run ${endpoint} upto
+print "TRANSPORT_DONE $(step:%.0f)"

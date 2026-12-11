@@ -1,0 +1,27 @@
+{
+  "original": "test/rbdmk/multi_node_hotspots/audit.py",
+  "original_sha256": "f4002049a5e645c11330d8dfc3ac417c43c9d6c1dc63f22a7a6799b23080e4ee",
+  "corrected": "test/rbdmk/multi_node_hotspots_audit_corrected.py",
+  "corrected_sha256": "d53e5f68c8820d0289b738079d8d1a4ee3b2c6dd961fedf16a1713efef9cdd33",
+  "changes": [
+    {
+      "before": "r'^neigh_modify every 1 delay 0 check no$'",
+      "after": "r'^neigh_modify delay 0 every 1 check no$'",
+      "reason": "Match the exact frozen moving input command and raw log order; every=1 delay=0 check=no unchanged."
+    }
+  ],
+  "numerical_thresholds_unchanged": true,
+  "counts_and_provenance_checks_unchanged": true,
+  "frozen_protocol_unchanged": true,
+  "evidence": [
+    "test/rbdmk/staged_acceleration/in.moving",
+    "test/rbdmk/build-multi-node-hotspots/runs/moving.L80.n4.current/log.lammps",
+    "test/rbdmk/build-multi-node-hotspots/runs/moving.L80.n4.both_merged/log.lammps"
+  ],
+  "independent_review_pending": false,
+  "independent_review": {
+    "all_pass": true,
+    "reviewer": "implement_cache_reuse",
+    "scope": "Exact one-line correction, frozen input and both raw moving logs; no numerical criteria changed."
+  }
+}

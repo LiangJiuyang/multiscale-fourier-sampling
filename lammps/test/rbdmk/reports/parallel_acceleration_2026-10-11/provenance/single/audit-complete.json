@@ -1,0 +1,42 @@
+{
+  "all_pass": true,
+  "job": "7213129",
+  "formal_windows": 60,
+  "pilot_windows": 10,
+  "profile_windows": 8,
+  "accuracy_cases": 8,
+  "force_comparisons": 9,
+  "moving_cases": 2,
+  "prepared_sha256": "400bcaf16ac776367151e9babbe43d5faf95ddc2072f2b078a0f6d51006bf683",
+  "source_inventory_sha256": "58a8b2e168e481f61afe2b0804ce95a4e9cb9f8ceb27f217677f24a44d15e595",
+  "manifest_sha256": "2f6377dd9d72592b9c395f6164270b10706aba9db8c9e0340271ee7be2ee0156",
+  "complete_sha256": "66bbff1e6b7f61ce168f65ab21b61e691627d2e0c818e071d9125827c581cd04",
+  "outputs": {
+    "test/rbdmk/single_node_hotspots_2026-10-10.md": "b3266b07b635be5884467ac06ed5a92c2fccb3b4605968f98559282fbec57599",
+    "test/rbdmk/single_node_hotspots_2026-10-10.json": "f98b17aaa2c310857c9219ead662c22e9856e5eb8b2c6c402da284b5fb3cba13",
+    "test/rbdmk/single_node_hotspots_2026-10-10.csv": "048db200fa69d173c80c615447db246d6aa93a3039395f945cbbfcf7a1a9b438"
+  },
+  "original_generated_outputs": {
+    "test/rbdmk/single_node_hotspots_2026-10-10.md": "fe3c2f10fb45c613f6d71a1f1c98d7de09a9fc120bb5c9117e52eef29c0d5c40",
+    "test/rbdmk/single_node_hotspots_2026-10-10.json": "f98b17aaa2c310857c9219ead662c22e9856e5eb8b2c6c402da284b5fb3cba13",
+    "test/rbdmk/single_node_hotspots_2026-10-10.csv": "048db200fa69d173c80c615447db246d6aa93a3039395f945cbbfcf7a1a9b438"
+  },
+  "audit_implementation": {
+    "original": "test/rbdmk/single_node_hotspots/audit.py",
+    "original_sha256": "4e8106bee2b80c4db77cda2bb4b17ed7af3130cf11bd9fad89705135537cd813",
+    "corrected": "test/rbdmk/single_node_hotspots_audit_corrected.py",
+    "corrected_sha256": "67ea4c83c9215a7a972673c24fe1810e1044c581ef909c32a16b5c1f85148c0a",
+    "changes": [
+      "Match only numeric expanded RBDMK command parameters; retain nonempty and exact expected parameter checks.",
+      "Limit all 14 required phase checks to the formal timer table before the required communication-metrics header; exclude separate multi-column message-count tables."
+    ],
+    "correction_record": "test/rbdmk/audit_parser_correction_2026-10-10.json",
+    "correction_record_sha256": "2c71de0bfcfe44c339cf2a7f6a3d9558cb68bc4109252791e795ad736cb1b324",
+    "independent_review_passed": true
+  },
+  "annotations": {
+    "metrics_unchanged": true,
+    "original_report": "test/rbdmk/build-single-node-hotspots/report-as-generated.md",
+    "original_report_sha256": "fe3c2f10fb45c613f6d71a1f1c98d7de09a9fc120bb5c9117e52eef29c0d5c40"
+  }
+}

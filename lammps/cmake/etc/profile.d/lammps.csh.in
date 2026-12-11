@@ -1,0 +1,3 @@
+# set environment for LAMMPS executables to find potential files
+if ( ! ($?LAMMPS_POTENTIALS) ) setenv LAMMPS_POTENTIALS @CMAKE_INSTALL_FULL_DATADIR@/lammps/potentials
+if ( ! ($?MSI2LMP_LIBRARY) ) setenv MSI2LMP_LIBRARY @CMAKE_INSTALL_FULL_DATADIR@/lammps/frc_files

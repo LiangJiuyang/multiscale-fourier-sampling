@@ -1,0 +1,50 @@
+{
+  "all_pass": true,
+  "job": "7212663",
+  "formal_windows": 216,
+  "pilot_windows": 36,
+  "accuracy_cases": 10,
+  "profiles": 30,
+  "correctness_comparisons": 31,
+  "outputs": {
+    "test/rbdmk/staged_acceleration_2026-10-10.json": "32b148011a98b66cfd457bc6ccafc7a29230ac695320705f5a9cc59d0da56077",
+    "test/rbdmk/staged_acceleration_2026-10-10.md": "eac69ed68b7976cdbb454bdc75dd0185aa9292b89b7f403ed2118ac21b961dc7",
+    "test/rbdmk/staged_acceleration_2026-10-10.csv": "c80a7cd42231b52c5b0d331ce622b8d8c0a4241e76840865bd0a6d399c814ef1"
+  },
+  "evidence": {
+    "manifest.json": "933ef316a9f64c126da9b6cd6edf3d8a3b6900011dfaa37f61fb2d73c525992a",
+    "complete.json": "2121bf3cb87bfd0645097e493ac636d6fc18aaa0739a5dc4f8420e3d6a735a3b",
+    "correctness.json": "13342cc92d237bd955991663dcead782c53a884ffc51622ad04f028d37702aaf",
+    "accuracy.json": "f39da628f37363e453f9072617d5f101380bea9b525aa71699474105d85e4500",
+    "windows.json": "5d1ba59d437322d0f2fd0b2de861d8a04474fd40d9e1fe004c830b3f07fb1cf4"
+  },
+  "archived_force_report_sha256": "427326a166ca268a7b324483d69c5d8441def876a7cb02efe7d6dc5659c557fa",
+  "original_generated_outputs": {
+    "test/rbdmk/staged_acceleration_2026-10-10.json": "32b148011a98b66cfd457bc6ccafc7a29230ac695320705f5a9cc59d0da56077",
+    "test/rbdmk/staged_acceleration_2026-10-10.md": "dde8e86dbfd7ab8e9ab3fcb11188814b7c144427034d2fd5d8762390df93a537",
+    "test/rbdmk/staged_acceleration_2026-10-10.csv": "c80a7cd42231b52c5b0d331ce622b8d8c0a4241e76840865bd0a6d399c814ef1"
+  },
+  "audit_implementation": {
+    "original": "test/rbdmk/staged_acceleration/audit.py",
+    "original_sha256": "f704baa59e7296d7a9c8d89b522e945feab3b11a277c7d32fdd96a074359de82",
+    "corrected": "test/rbdmk/staged_acceleration_audit_corrected.py",
+    "corrected_sha256": "d122999a9bbe52b364c76ee1fd478c796061471abc3008ce4d6071ccf0e71ef8",
+    "changes": [
+      "Match only numeric expanded RBDMK command parameters; retain nonempty and exact expected parameter checks.",
+      "Require every expanded numeric command to match, rather than any.",
+      "Limit all 14 required phase checks to the formal timer table before the required communication-metrics header; exclude separate multi-column message-count tables."
+    ],
+    "correction_record": "test/rbdmk/audit_parser_correction_2026-10-10.json",
+    "correction_record_sha256": "2c71de0bfcfe44c339cf2a7f6a3d9558cb68bc4109252791e795ad736cb1b324",
+    "independent_review_passed": true
+  },
+  "annotations": {
+    "metrics_unchanged": true,
+    "original_report": "test/rbdmk/build-staged-acceleration/report-as-generated.md",
+    "original_report_sha256": "dde8e86dbfd7ab8e9ab3fcb11188814b7c144427034d2fd5d8762390df93a537"
+  },
+  "additional_evidence": {
+    "source-independent.json": "50818b371fce1e34c37e628f7efbf468ecacb1165b81956fd885670f8124910a",
+    "slurm-accounting.json": "26ecb9f6e696680862f55a26750dfd53bd64dba33a35d961f842ca55761b8121"
+  }
+}

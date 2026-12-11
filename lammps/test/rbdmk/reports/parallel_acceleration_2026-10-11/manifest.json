@@ -1,0 +1,663 @@
+{
+  "schema": 1,
+  "packaged_date": "2026-10-11",
+  "source_project": "/mnt/ceph/users/jliang/lammps-rbdmk",
+  "formal_windows": 420,
+  "originals_modified": false,
+  "source_reads": "Explicit listed small records only; no binaries/configurations/raw run files.",
+  "entries": [
+    {
+      "original_path": "test/rbdmk/staged_acceleration_2026-10-10.json",
+      "original_sha256": "32b148011a98b66cfd457bc6ccafc7a29230ac695320705f5a9cc59d0da56077",
+      "original_bytes": 336171,
+      "packaged_path": "data/staged.json",
+      "packaged_sha256": "32b148011a98b66cfd457bc6ccafc7a29230ac695320705f5a9cc59d0da56077",
+      "packaged_bytes": 336171
+    },
+    {
+      "original_path": "test/rbdmk/staged_acceleration_2026-10-10.csv",
+      "original_sha256": "c80a7cd42231b52c5b0d331ce622b8d8c0a4241e76840865bd0a6d399c814ef1",
+      "original_bytes": 61681,
+      "packaged_path": "data/staged.csv",
+      "packaged_sha256": "c80a7cd42231b52c5b0d331ce622b8d8c0a4241e76840865bd0a6d399c814ef1",
+      "packaged_bytes": 61681
+    },
+    {
+      "original_path": "test/rbdmk/staged_acceleration_2026-10-10.md",
+      "original_sha256": "eac69ed68b7976cdbb454bdc75dd0185aa9292b89b7f403ed2118ac21b961dc7",
+      "original_bytes": 10322,
+      "packaged_path": "reports/staged.md",
+      "packaged_sha256": "ffe6ad88bd31941bc0e4678070cb638e9687c97ae519c8824b559945d44de533",
+      "packaged_bytes": 10513,
+      "presentation": {
+        "prefix": "> Portable repository copy. Numerical text and tables are unchanged. Bundled links replace cluster paths; original hashes and reversible link changes are recorded in [the package manifest](../manifest.json).\n\n",
+        "link_changes": [
+          {
+            "original": "[Protocol](staged_acceleration/PLAN.md)",
+            "replacement": "Protocol (cluster-retained artifact: `test/rbdmk/staged_acceleration/PLAN.md`)"
+          },
+          {
+            "original": "[Independent audit](staged_acceleration_audit_corrected.py)",
+            "replacement": "[Independent audit](../auditors/staged-corrected.py)"
+          },
+          {
+            "original": "[Audited result JSON](staged_acceleration_2026-10-10.json)",
+            "replacement": "[Audited result JSON](../data/staged.json)"
+          },
+          {
+            "original": "[216 formal windows](staged_acceleration_2026-10-10.csv)",
+            "replacement": "[216 formal windows](../data/staged.csv)"
+          },
+          {
+            "original": "[Manifest](build-staged-acceleration/manifest.json)",
+            "replacement": "[Manifest](../provenance/staged/manifest.json)"
+          },
+          {
+            "original": "[Correctness gates](build-staged-acceleration/correctness.json)",
+            "replacement": "[Correctness gates](../provenance/staged/correctness.json)"
+          },
+          {
+            "original": "[Audit completion](build-staged-acceleration/audit-complete.json)",
+            "replacement": "[Audit completion](../provenance/staged/audit-complete.json)"
+          },
+          {
+            "original": "[Accounting](build-staged-acceleration/slurm-accounting.json)",
+            "replacement": "[Accounting](../provenance/staged/slurm-accounting.json)"
+          },
+          {
+            "original": "[Source audit](build-staged-acceleration/source-independent.json)",
+            "replacement": "[Source audit](../provenance/staged/source-independent.json)"
+          },
+          {
+            "original": "[Correction record](audit_parser_correction_2026-10-10.json)",
+            "replacement": "[Correction record](../provenance/audit-parser-correction-previous.json)"
+          },
+          {
+            "original": "[report before editorial annotations](build-staged-acceleration/report-as-generated.md)",
+            "replacement": "[report before editorial annotations](../provenance/staged/report-as-generated.md)"
+          }
+        ],
+        "numerical_text_and_tables_unchanged": true
+      }
+    },
+    {
+      "original_path": "test/rbdmk/build-staged-acceleration/manifest.json",
+      "original_sha256": "933ef316a9f64c126da9b6cd6edf3d8a3b6900011dfaa37f61fb2d73c525992a",
+      "original_bytes": 80915,
+      "packaged_path": "provenance/staged/manifest.json",
+      "packaged_sha256": "933ef316a9f64c126da9b6cd6edf3d8a3b6900011dfaa37f61fb2d73c525992a",
+      "packaged_bytes": 80915
+    },
+    {
+      "original_path": "test/rbdmk/build-staged-acceleration/complete.json",
+      "original_sha256": "2121bf3cb87bfd0645097e493ac636d6fc18aaa0739a5dc4f8420e3d6a735a3b",
+      "original_bytes": 269,
+      "packaged_path": "provenance/staged/complete.json",
+      "packaged_sha256": "2121bf3cb87bfd0645097e493ac636d6fc18aaa0739a5dc4f8420e3d6a735a3b",
+      "packaged_bytes": 269
+    },
+    {
+      "original_path": "test/rbdmk/build-staged-acceleration/audit-complete.json",
+      "original_sha256": "6926466244046a7c55c91f439627cadee43b6d539f2ab4daff7c881c5f3f2953",
+      "original_bytes": 2931,
+      "packaged_path": "provenance/staged/audit-complete.json",
+      "packaged_sha256": "6926466244046a7c55c91f439627cadee43b6d539f2ab4daff7c881c5f3f2953",
+      "packaged_bytes": 2931
+    },
+    {
+      "original_path": "test/rbdmk/build-staged-acceleration/slurm-accounting.json",
+      "original_sha256": "26ecb9f6e696680862f55a26750dfd53bd64dba33a35d961f842ca55761b8121",
+      "original_bytes": 131,
+      "packaged_path": "provenance/staged/slurm-accounting.json",
+      "packaged_sha256": "26ecb9f6e696680862f55a26750dfd53bd64dba33a35d961f842ca55761b8121",
+      "packaged_bytes": 131
+    },
+    {
+      "original_path": "test/rbdmk/build-staged-acceleration/source.json",
+      "original_sha256": "71fcffd6d2420793c77c8d850af46b18926b4edcd1ba61b19e0c8039dbfa42d3",
+      "original_bytes": 4930,
+      "packaged_path": "provenance/staged/source.json",
+      "packaged_sha256": "71fcffd6d2420793c77c8d850af46b18926b4edcd1ba61b19e0c8039dbfa42d3",
+      "packaged_bytes": 4930
+    },
+    {
+      "original_path": "test/rbdmk/build-staged-acceleration/source-independent.json",
+      "original_sha256": "50818b371fce1e34c37e628f7efbf468ecacb1165b81956fd885670f8124910a",
+      "original_bytes": 7240,
+      "packaged_path": "provenance/staged/source-independent.json",
+      "packaged_sha256": "50818b371fce1e34c37e628f7efbf468ecacb1165b81956fd885670f8124910a",
+      "packaged_bytes": 7240
+    },
+    {
+      "original_path": "test/rbdmk/build-staged-acceleration/build-complete.json",
+      "original_sha256": "5570319a5e7eefe20e215ec777cafd9896d0feb0b85467ae35216777f28b5918",
+      "original_bytes": 73757,
+      "packaged_path": "provenance/staged/build-complete.json",
+      "packaged_sha256": "5570319a5e7eefe20e215ec777cafd9896d0feb0b85467ae35216777f28b5918",
+      "packaged_bytes": 73757
+    },
+    {
+      "original_path": "test/rbdmk/build-staged-acceleration/prepared.json",
+      "original_sha256": "96afef5fff6965b8f5af45955766e7ad66c1af2dacf85038ad58986fa06ddf89",
+      "original_bytes": 6196,
+      "packaged_path": "provenance/staged/prepared.json",
+      "packaged_sha256": "96afef5fff6965b8f5af45955766e7ad66c1af2dacf85038ad58986fa06ddf89",
+      "packaged_bytes": 6196
+    },
+    {
+      "original_path": "test/rbdmk/build-staged-acceleration/correctness.json",
+      "original_sha256": "13342cc92d237bd955991663dcead782c53a884ffc51622ad04f028d37702aaf",
+      "original_bytes": 23617,
+      "packaged_path": "provenance/staged/correctness.json",
+      "packaged_sha256": "13342cc92d237bd955991663dcead782c53a884ffc51622ad04f028d37702aaf",
+      "packaged_bytes": 23617
+    },
+    {
+      "original_path": "test/rbdmk/build-staged-acceleration/accuracy.json",
+      "original_sha256": "f39da628f37363e453f9072617d5f101380bea9b525aa71699474105d85e4500",
+      "original_bytes": 14799,
+      "packaged_path": "provenance/staged/accuracy.json",
+      "packaged_sha256": "f39da628f37363e453f9072617d5f101380bea9b525aa71699474105d85e4500",
+      "packaged_bytes": 14799
+    },
+    {
+      "original_path": "test/rbdmk/build-staged-acceleration/windows.json",
+      "original_sha256": "5d1ba59d437322d0f2fd0b2de861d8a04474fd40d9e1fe004c830b3f07fb1cf4",
+      "original_bytes": 954,
+      "packaged_path": "provenance/staged/windows.json",
+      "packaged_sha256": "5d1ba59d437322d0f2fd0b2de861d8a04474fd40d9e1fe004c830b3f07fb1cf4",
+      "packaged_bytes": 954
+    },
+    {
+      "original_path": "test/rbdmk/build-staged-acceleration/report-as-generated.md",
+      "original_sha256": "dde8e86dbfd7ab8e9ab3fcb11188814b7c144427034d2fd5d8762390df93a537",
+      "original_bytes": 9119,
+      "packaged_path": "provenance/staged/report-as-generated.md",
+      "packaged_sha256": "5de1100dab6e258867b5b47a97809fde8f2e829d0fa0b032644647c4151e2f28",
+      "packaged_bytes": 9851,
+      "presentation": {
+        "prefix": "> Portable repository copy. Numerical text and tables are unchanged. Bundled links replace cluster paths; original hashes and reversible link changes are recorded in [the package manifest](../../manifest.json).\n\n",
+        "link_changes": [
+          {
+            "original": "[Protocol](staged_acceleration/PLAN.md)",
+            "replacement": "Protocol (cluster-retained artifact: `test/rbdmk/build-staged-acceleration/staged_acceleration/PLAN.md`)"
+          },
+          {
+            "original": "[Independent audit](staged_acceleration/audit.py)",
+            "replacement": "Independent audit (cluster-retained artifact: `test/rbdmk/build-staged-acceleration/staged_acceleration/audit.py`)"
+          },
+          {
+            "original": "[Audited result JSON](staged_acceleration_2026-10-10.json)",
+            "replacement": "Audited result JSON (cluster-retained artifact: `test/rbdmk/build-staged-acceleration/staged_acceleration_2026-10-10.json`)"
+          },
+          {
+            "original": "[216 formal windows](staged_acceleration_2026-10-10.csv)",
+            "replacement": "216 formal windows (cluster-retained artifact: `test/rbdmk/build-staged-acceleration/staged_acceleration_2026-10-10.csv`)"
+          },
+          {
+            "original": "[Manifest](build-staged-acceleration/manifest.json)",
+            "replacement": "Manifest (cluster-retained artifact: `test/rbdmk/build-staged-acceleration/build-staged-acceleration/manifest.json`)"
+          },
+          {
+            "original": "[Correctness gates](build-staged-acceleration/correctness.json)",
+            "replacement": "Correctness gates (cluster-retained artifact: `test/rbdmk/build-staged-acceleration/build-staged-acceleration/correctness.json`)"
+          },
+          {
+            "original": "[Audit completion](build-staged-acceleration/audit-complete.json)",
+            "replacement": "Audit completion (cluster-retained artifact: `test/rbdmk/build-staged-acceleration/build-staged-acceleration/audit-complete.json`)"
+          },
+          {
+            "original": "[Accounting](build-staged-acceleration/slurm-accounting.json)",
+            "replacement": "Accounting (cluster-retained artifact: `test/rbdmk/build-staged-acceleration/build-staged-acceleration/slurm-accounting.json`)"
+          }
+        ],
+        "numerical_text_and_tables_unchanged": true
+      }
+    },
+    {
+      "original_path": "test/rbdmk/staged_acceleration/audit.py",
+      "original_sha256": "f704baa59e7296d7a9c8d89b522e945feab3b11a277c7d32fdd96a074359de82",
+      "original_bytes": 42371,
+      "packaged_path": "auditors/staged-frozen.py",
+      "packaged_sha256": "f704baa59e7296d7a9c8d89b522e945feab3b11a277c7d32fdd96a074359de82",
+      "packaged_bytes": 42371
+    },
+    {
+      "original_path": "test/rbdmk/staged_acceleration_audit_corrected.py",
+      "original_sha256": "d122999a9bbe52b364c76ee1fd478c796061471abc3008ce4d6071ccf0e71ef8",
+      "original_bytes": 42627,
+      "packaged_path": "auditors/staged-corrected.py",
+      "packaged_sha256": "d122999a9bbe52b364c76ee1fd478c796061471abc3008ce4d6071ccf0e71ef8",
+      "packaged_bytes": 42627
+    },
+    {
+      "original_path": "test/rbdmk/single_node_hotspots_2026-10-10.json",
+      "original_sha256": "f98b17aaa2c310857c9219ead662c22e9856e5eb8b2c6c402da284b5fb3cba13",
+      "original_bytes": 114498,
+      "packaged_path": "data/single.json",
+      "packaged_sha256": "f98b17aaa2c310857c9219ead662c22e9856e5eb8b2c6c402da284b5fb3cba13",
+      "packaged_bytes": 114498
+    },
+    {
+      "original_path": "test/rbdmk/single_node_hotspots_2026-10-10.csv",
+      "original_sha256": "048db200fa69d173c80c615447db246d6aa93a3039395f945cbbfcf7a1a9b438",
+      "original_bytes": 17722,
+      "packaged_path": "data/single.csv",
+      "packaged_sha256": "048db200fa69d173c80c615447db246d6aa93a3039395f945cbbfcf7a1a9b438",
+      "packaged_bytes": 17722
+    },
+    {
+      "original_path": "test/rbdmk/single_node_hotspots_2026-10-10.md",
+      "original_sha256": "b3266b07b635be5884467ac06ed5a92c2fccb3b4605968f98559282fbec57599",
+      "original_bytes": 6463,
+      "packaged_path": "reports/single.md",
+      "packaged_sha256": "ab51d62ce77e73bbf6f0e48d182223770cf96f44cf72c8c8e1c268e35ab6dedb",
+      "packaged_bytes": 6663,
+      "presentation": {
+        "prefix": "> Portable repository copy. Numerical text and tables are unchanged. Bundled links replace cluster paths; original hashes and reversible link changes are recorded in [the package manifest](../manifest.json).\n\n",
+        "link_changes": [
+          {
+            "original": "[Protocol](single_node_hotspots/PLAN.md)",
+            "replacement": "Protocol (cluster-retained artifact: `test/rbdmk/single_node_hotspots/PLAN.md`)"
+          },
+          {
+            "original": "[Audit](single_node_hotspots_audit_corrected.py)",
+            "replacement": "[Audit](../auditors/single-corrected.py)"
+          },
+          {
+            "original": "[Result JSON](single_node_hotspots_2026-10-10.json)",
+            "replacement": "[Result JSON](../data/single.json)"
+          },
+          {
+            "original": "[60 formal windows](single_node_hotspots_2026-10-10.csv)",
+            "replacement": "[60 formal windows](../data/single.csv)"
+          },
+          {
+            "original": "[Manifest](build-single-node-hotspots/manifest.json)",
+            "replacement": "[Manifest](../provenance/single/manifest.json)"
+          },
+          {
+            "original": "[Audit completion](build-single-node-hotspots/audit-complete.json)",
+            "replacement": "[Audit completion](../provenance/single/audit-complete.json)"
+          },
+          {
+            "original": "[Correction record](audit_parser_correction_2026-10-10.json)",
+            "replacement": "[Correction record](../provenance/audit-parser-correction-previous.json)"
+          },
+          {
+            "original": "[report before editorial annotations](build-single-node-hotspots/report-as-generated.md)",
+            "replacement": "[report before editorial annotations](../provenance/single/report-as-generated.md)"
+          }
+        ],
+        "numerical_text_and_tables_unchanged": true
+      }
+    },
+    {
+      "original_path": "test/rbdmk/build-single-node-hotspots/manifest.json",
+      "original_sha256": "2f6377dd9d72592b9c395f6164270b10706aba9db8c9e0340271ee7be2ee0156",
+      "original_bytes": 90913,
+      "packaged_path": "provenance/single/manifest.json",
+      "packaged_sha256": "2f6377dd9d72592b9c395f6164270b10706aba9db8c9e0340271ee7be2ee0156",
+      "packaged_bytes": 90913
+    },
+    {
+      "original_path": "test/rbdmk/build-single-node-hotspots/complete.json",
+      "original_sha256": "66bbff1e6b7f61ce168f65ab21b61e691627d2e0c818e071d9125827c581cd04",
+      "original_bytes": 251,
+      "packaged_path": "provenance/single/complete.json",
+      "packaged_sha256": "66bbff1e6b7f61ce168f65ab21b61e691627d2e0c818e071d9125827c581cd04",
+      "packaged_bytes": 251
+    },
+    {
+      "original_path": "test/rbdmk/build-single-node-hotspots/audit-complete.json",
+      "original_sha256": "5f97a7abc348f145b4f7e3c1064eda6f63479e1574e65e2b1b940018c85ba045",
+      "original_bytes": 2451,
+      "packaged_path": "provenance/single/audit-complete.json",
+      "packaged_sha256": "5f97a7abc348f145b4f7e3c1064eda6f63479e1574e65e2b1b940018c85ba045",
+      "packaged_bytes": 2451
+    },
+    {
+      "original_path": "test/rbdmk/build-single-node-hotspots/slurm-accounting.json",
+      "original_sha256": "5f5e34a4d048c6074506d2027ac43ab033ac06b27d83b56b5c8861bed6aeddc2",
+      "original_bytes": 119,
+      "packaged_path": "provenance/single/slurm-accounting.json",
+      "packaged_sha256": "5f5e34a4d048c6074506d2027ac43ab033ac06b27d83b56b5c8861bed6aeddc2",
+      "packaged_bytes": 119
+    },
+    {
+      "original_path": "test/rbdmk/build-single-node-hotspots/source.json",
+      "original_sha256": "58a8b2e168e481f61afe2b0804ce95a4e9cb9f8ceb27f217677f24a44d15e595",
+      "original_bytes": 5140,
+      "packaged_path": "provenance/single/source.json",
+      "packaged_sha256": "58a8b2e168e481f61afe2b0804ce95a4e9cb9f8ceb27f217677f24a44d15e595",
+      "packaged_bytes": 5140
+    },
+    {
+      "original_path": "test/rbdmk/build-single-node-hotspots/integration.json",
+      "original_sha256": "07268f3f05b4cba1eac7deb14783d606c8122791eddf253ebe9577d896a01070",
+      "original_bytes": 3901,
+      "packaged_path": "provenance/single/integration.json",
+      "packaged_sha256": "07268f3f05b4cba1eac7deb14783d606c8122791eddf253ebe9577d896a01070",
+      "packaged_bytes": 3901
+    },
+    {
+      "original_path": "test/rbdmk/build-single-node-hotspots/build-complete.json",
+      "original_sha256": "ccc2f1b119e1b07f5804ba77b0b657a6b4871df3ab53e92bc5f25718477569d4",
+      "original_bytes": 82669,
+      "packaged_path": "provenance/single/build-complete.json",
+      "packaged_sha256": "ccc2f1b119e1b07f5804ba77b0b657a6b4871df3ab53e92bc5f25718477569d4",
+      "packaged_bytes": 82669
+    },
+    {
+      "original_path": "test/rbdmk/build-single-node-hotspots/prepared.json",
+      "original_sha256": "400bcaf16ac776367151e9babbe43d5faf95ddc2072f2b078a0f6d51006bf683",
+      "original_bytes": 6737,
+      "packaged_path": "provenance/single/prepared.json",
+      "packaged_sha256": "400bcaf16ac776367151e9babbe43d5faf95ddc2072f2b078a0f6d51006bf683",
+      "packaged_bytes": 6737
+    },
+    {
+      "original_path": "test/rbdmk/build-single-node-hotspots/correctness.json",
+      "original_sha256": "16a9173b0ad0cbedf02fcb835fbe7fe86673fdeb8f0b2ec4cf608dc8d3d1e9b4",
+      "original_bytes": 10074,
+      "packaged_path": "provenance/single/correctness.json",
+      "packaged_sha256": "16a9173b0ad0cbedf02fcb835fbe7fe86673fdeb8f0b2ec4cf608dc8d3d1e9b4",
+      "packaged_bytes": 10074
+    },
+    {
+      "original_path": "test/rbdmk/build-single-node-hotspots/accuracy.json",
+      "original_sha256": "d4b890f68a3162b7118ddf1d8fac3bed5595cd4637003b3859ae68a4f65edcaf",
+      "original_bytes": 13516,
+      "packaged_path": "provenance/single/accuracy.json",
+      "packaged_sha256": "d4b890f68a3162b7118ddf1d8fac3bed5595cd4637003b3859ae68a4f65edcaf",
+      "packaged_bytes": 13516
+    },
+    {
+      "original_path": "test/rbdmk/build-single-node-hotspots/windows.json",
+      "original_sha256": "b80aa16d5c59af3e3fef2f59e880b951cbff96798c7c43ffd9bd015ef762808e",
+      "original_bytes": 258,
+      "packaged_path": "provenance/single/windows.json",
+      "packaged_sha256": "b80aa16d5c59af3e3fef2f59e880b951cbff96798c7c43ffd9bd015ef762808e",
+      "packaged_bytes": 258
+    },
+    {
+      "original_path": "test/rbdmk/build-single-node-hotspots/report-as-generated.md",
+      "original_sha256": "fe3c2f10fb45c613f6d71a1f1c98d7de09a9fc120bb5c9117e52eef29c0d5c40",
+      "original_bytes": 5994,
+      "packaged_path": "provenance/single/report-as-generated.md",
+      "packaged_sha256": "a7e73da9432631ffeae4249545f4ea5d99e03cef787effea30ec1e93e2550bc2",
+      "packaged_bytes": 6602,
+      "presentation": {
+        "prefix": "> Portable repository copy. Numerical text and tables are unchanged. Bundled links replace cluster paths; original hashes and reversible link changes are recorded in [the package manifest](../../manifest.json).\n\n",
+        "link_changes": [
+          {
+            "original": "[Protocol](single_node_hotspots/PLAN.md)",
+            "replacement": "Protocol (cluster-retained artifact: `test/rbdmk/build-single-node-hotspots/single_node_hotspots/PLAN.md`)"
+          },
+          {
+            "original": "[Audit](single_node_hotspots/audit.py)",
+            "replacement": "Audit (cluster-retained artifact: `test/rbdmk/build-single-node-hotspots/single_node_hotspots/audit.py`)"
+          },
+          {
+            "original": "[Result JSON](single_node_hotspots_2026-10-10.json)",
+            "replacement": "Result JSON (cluster-retained artifact: `test/rbdmk/build-single-node-hotspots/single_node_hotspots_2026-10-10.json`)"
+          },
+          {
+            "original": "[60 formal windows](single_node_hotspots_2026-10-10.csv)",
+            "replacement": "60 formal windows (cluster-retained artifact: `test/rbdmk/build-single-node-hotspots/single_node_hotspots_2026-10-10.csv`)"
+          },
+          {
+            "original": "[Manifest](build-single-node-hotspots/manifest.json)",
+            "replacement": "Manifest (cluster-retained artifact: `test/rbdmk/build-single-node-hotspots/build-single-node-hotspots/manifest.json`)"
+          },
+          {
+            "original": "[Audit completion](build-single-node-hotspots/audit-complete.json)",
+            "replacement": "Audit completion (cluster-retained artifact: `test/rbdmk/build-single-node-hotspots/build-single-node-hotspots/audit-complete.json`)"
+          }
+        ],
+        "numerical_text_and_tables_unchanged": true
+      }
+    },
+    {
+      "original_path": "test/rbdmk/single_node_hotspots/audit.py",
+      "original_sha256": "4e8106bee2b80c4db77cda2bb4b17ed7af3130cf11bd9fad89705135537cd813",
+      "original_bytes": 45870,
+      "packaged_path": "auditors/single-frozen.py",
+      "packaged_sha256": "4e8106bee2b80c4db77cda2bb4b17ed7af3130cf11bd9fad89705135537cd813",
+      "packaged_bytes": 45870
+    },
+    {
+      "original_path": "test/rbdmk/single_node_hotspots_audit_corrected.py",
+      "original_sha256": "67ea4c83c9215a7a972673c24fe1810e1044c581ef909c32a16b5c1f85148c0a",
+      "original_bytes": 46104,
+      "packaged_path": "auditors/single-corrected.py",
+      "packaged_sha256": "67ea4c83c9215a7a972673c24fe1810e1044c581ef909c32a16b5c1f85148c0a",
+      "packaged_bytes": 46104
+    },
+    {
+      "original_path": "test/rbdmk/multi_node_hotspots_2026-10-10.json",
+      "original_sha256": "c51734bc4f912f5313039012d0f9e26867974f147607f46d4437f168bde249c3",
+      "original_bytes": 302943,
+      "packaged_path": "data/multi.json",
+      "packaged_sha256": "c51734bc4f912f5313039012d0f9e26867974f147607f46d4437f168bde249c3",
+      "packaged_bytes": 302943
+    },
+    {
+      "original_path": "test/rbdmk/multi_node_hotspots_2026-10-10.csv",
+      "original_sha256": "e781591fc82339dbc8c9debb5296decb4aefe6996eb228e72c40e0d7dc376e5f",
+      "original_bytes": 41900,
+      "packaged_path": "data/multi.csv",
+      "packaged_sha256": "e781591fc82339dbc8c9debb5296decb4aefe6996eb228e72c40e0d7dc376e5f",
+      "packaged_bytes": 41900
+    },
+    {
+      "original_path": "test/rbdmk/multi_node_hotspots_2026-10-10.md",
+      "original_sha256": "cba46f854d10855fdde1debb2a7e6559aff11855796a4826e803517cba3abb11",
+      "original_bytes": 12260,
+      "packaged_path": "reports/multi.md",
+      "packaged_sha256": "702a01613dc50e6e372bfb5710749be4114996f306e3c9b887f57bbeb156ed6a",
+      "packaged_bytes": 12436,
+      "presentation": {
+        "prefix": "> Portable repository copy. Numerical text and tables are unchanged. Bundled links replace cluster paths; original hashes and reversible link changes are recorded in [the package manifest](../manifest.json).\n\n",
+        "link_changes": [
+          {
+            "original": "[Protocol](multi_node_hotspots/PLAN.md)",
+            "replacement": "Protocol (cluster-retained artifact: `test/rbdmk/multi_node_hotspots/PLAN.md`)"
+          },
+          {
+            "original": "[Independent audit](multi_node_hotspots_audit_corrected.py)",
+            "replacement": "[Independent audit](../auditors/multi-corrected.py)"
+          },
+          {
+            "original": "[Result JSON](multi_node_hotspots_2026-10-10.json)",
+            "replacement": "[Result JSON](../data/multi.json)"
+          },
+          {
+            "original": "[144 formal windows](multi_node_hotspots_2026-10-10.csv)",
+            "replacement": "[144 formal windows](../data/multi.csv)"
+          },
+          {
+            "original": "[Manifest](build-multi-node-hotspots/manifest.json)",
+            "replacement": "[Manifest](../provenance/multi/manifest.json)"
+          },
+          {
+            "original": "[Audit completion](build-multi-node-hotspots/audit-complete.json)",
+            "replacement": "[Audit completion](../provenance/multi/audit-complete.json)"
+          },
+          {
+            "original": "[Correction record](build-multi-node-hotspots/audit-parser-correction.json)",
+            "replacement": "[Correction record](../provenance/multi/audit-parser-correction.json)"
+          },
+          {
+            "original": "[Original generated report](build-multi-node-hotspots/report-as-generated.md)",
+            "replacement": "[Original generated report](../provenance/multi/report-as-generated.md)"
+          },
+          {
+            "original": "[Scheduler completion](build-multi-node-hotspots/slurm-accounting.json)",
+            "replacement": "[Scheduler completion](../provenance/multi/slurm-accounting.json)"
+          }
+        ],
+        "numerical_text_and_tables_unchanged": true
+      }
+    },
+    {
+      "original_path": "test/rbdmk/build-multi-node-hotspots/manifest.json",
+      "original_sha256": "2d380a050107202ece19c1453d5e12242aab3a23f07a3f8bb2b08992498d4f58",
+      "original_bytes": 97097,
+      "packaged_path": "provenance/multi/manifest.json",
+      "packaged_sha256": "2d380a050107202ece19c1453d5e12242aab3a23f07a3f8bb2b08992498d4f58",
+      "packaged_bytes": 97097
+    },
+    {
+      "original_path": "test/rbdmk/build-multi-node-hotspots/complete.json",
+      "original_sha256": "4c1bd771fb3d1d3299b6741f11bc56de47f8242bc1ee4cfaba04d21569c7243f",
+      "original_bytes": 614,
+      "packaged_path": "provenance/multi/complete.json",
+      "packaged_sha256": "4c1bd771fb3d1d3299b6741f11bc56de47f8242bc1ee4cfaba04d21569c7243f",
+      "packaged_bytes": 614
+    },
+    {
+      "original_path": "test/rbdmk/build-multi-node-hotspots/audit-complete.json",
+      "original_sha256": "025805ee593fb2d6c4acd4630245b98edcf7bfc20d70a9dbb34f9d24f637f0e5",
+      "original_bytes": 2840,
+      "packaged_path": "provenance/multi/audit-complete.json",
+      "packaged_sha256": "025805ee593fb2d6c4acd4630245b98edcf7bfc20d70a9dbb34f9d24f637f0e5",
+      "packaged_bytes": 2840
+    },
+    {
+      "original_path": "test/rbdmk/build-multi-node-hotspots/slurm-accounting.json",
+      "original_sha256": "ed23dbc881fb8b96053c5772490c44dfd6b922d4e6a8157cf09e45292e2cb8a3",
+      "original_bytes": 521,
+      "packaged_path": "provenance/multi/slurm-accounting.json",
+      "packaged_sha256": "ed23dbc881fb8b96053c5772490c44dfd6b922d4e6a8157cf09e45292e2cb8a3",
+      "packaged_bytes": 521
+    },
+    {
+      "original_path": "test/rbdmk/build-multi-node-hotspots/prepared.json",
+      "original_sha256": "b5f661b1663cfedfed42e2fba03bbf170934f2cd2072f13bf1cb7a2c31398049",
+      "original_bytes": 10716,
+      "packaged_path": "provenance/multi/prepared.json",
+      "packaged_sha256": "b5f661b1663cfedfed42e2fba03bbf170934f2cd2072f13bf1cb7a2c31398049",
+      "packaged_bytes": 10716
+    },
+    {
+      "original_path": "test/rbdmk/build-multi-node-hotspots/correctness.json",
+      "original_sha256": "cbdf2225ef5183971d537f1c5ab858ada5515d5507ab08e0f38dcc48fc5b3733",
+      "original_bytes": 23065,
+      "packaged_path": "provenance/multi/correctness.json",
+      "packaged_sha256": "cbdf2225ef5183971d537f1c5ab858ada5515d5507ab08e0f38dcc48fc5b3733",
+      "packaged_bytes": 23065
+    },
+    {
+      "original_path": "test/rbdmk/build-multi-node-hotspots/accuracy.json",
+      "original_sha256": "d5b05f91ba8ddddcf8e808f825f6d51067d708fd4059dc46fe4baf89e3164a20",
+      "original_bytes": 18527,
+      "packaged_path": "provenance/multi/accuracy.json",
+      "packaged_sha256": "d5b05f91ba8ddddcf8e808f825f6d51067d708fd4059dc46fe4baf89e3164a20",
+      "packaged_bytes": 18527
+    },
+    {
+      "original_path": "test/rbdmk/build-multi-node-hotspots/windows.json",
+      "original_sha256": "cf5f00bdd47618bc0badf1a1a1e1872e4efb0603e82af380f011fcf59e69117e",
+      "original_bytes": 824,
+      "packaged_path": "provenance/multi/windows.json",
+      "packaged_sha256": "cf5f00bdd47618bc0badf1a1a1e1872e4efb0603e82af380f011fcf59e69117e",
+      "packaged_bytes": 824
+    },
+    {
+      "original_path": "test/rbdmk/build-multi-node-hotspots/audit-parser-correction.json",
+      "original_sha256": "095ba49d83f12a27629183fa41f3aa3db27aab584fca49ce998611bd91773556",
+      "original_bytes": 1189,
+      "packaged_path": "provenance/multi/audit-parser-correction.json",
+      "packaged_sha256": "095ba49d83f12a27629183fa41f3aa3db27aab584fca49ce998611bd91773556",
+      "packaged_bytes": 1189
+    },
+    {
+      "original_path": "test/rbdmk/build-multi-node-hotspots/report-as-generated.md",
+      "original_sha256": "449f465478620c0fcadd7b3b82c16732488d4d00e28187f42077d7ea760b439c",
+      "original_bytes": 11385,
+      "packaged_path": "provenance/multi/report-as-generated.md",
+      "packaged_sha256": "e8425c39f293a97bb63c581a7bd3263fa41f8dab5e405f432762d98b4bca4ae3",
+      "packaged_bytes": 11987,
+      "presentation": {
+        "prefix": "> Portable repository copy. Numerical text and tables are unchanged. Bundled links replace cluster paths; original hashes and reversible link changes are recorded in [the package manifest](../../manifest.json).\n\n",
+        "link_changes": [
+          {
+            "original": "[Protocol](multi_node_hotspots/PLAN.md)",
+            "replacement": "Protocol (cluster-retained artifact: `test/rbdmk/build-multi-node-hotspots/multi_node_hotspots/PLAN.md`)"
+          },
+          {
+            "original": "[Independent audit](multi_node_hotspots/audit.py)",
+            "replacement": "Independent audit (cluster-retained artifact: `test/rbdmk/build-multi-node-hotspots/multi_node_hotspots/audit.py`)"
+          },
+          {
+            "original": "[Result JSON](multi_node_hotspots_2026-10-10.json)",
+            "replacement": "Result JSON (cluster-retained artifact: `test/rbdmk/build-multi-node-hotspots/multi_node_hotspots_2026-10-10.json`)"
+          },
+          {
+            "original": "[144 formal windows](multi_node_hotspots_2026-10-10.csv)",
+            "replacement": "144 formal windows (cluster-retained artifact: `test/rbdmk/build-multi-node-hotspots/multi_node_hotspots_2026-10-10.csv`)"
+          },
+          {
+            "original": "[Manifest](build-multi-node-hotspots/manifest.json)",
+            "replacement": "Manifest (cluster-retained artifact: `test/rbdmk/build-multi-node-hotspots/build-multi-node-hotspots/manifest.json`)"
+          },
+          {
+            "original": "[Audit completion](build-multi-node-hotspots/audit-complete.json)",
+            "replacement": "Audit completion (cluster-retained artifact: `test/rbdmk/build-multi-node-hotspots/build-multi-node-hotspots/audit-complete.json`)"
+          }
+        ],
+        "numerical_text_and_tables_unchanged": true
+      }
+    },
+    {
+      "original_path": "test/rbdmk/multi_node_hotspots/audit.py",
+      "original_sha256": "f4002049a5e645c11330d8dfc3ac417c43c9d6c1dc63f22a7a6799b23080e4ee",
+      "original_bytes": 58285,
+      "packaged_path": "auditors/multi-frozen.py",
+      "packaged_sha256": "f4002049a5e645c11330d8dfc3ac417c43c9d6c1dc63f22a7a6799b23080e4ee",
+      "packaged_bytes": 58285
+    },
+    {
+      "original_path": "test/rbdmk/multi_node_hotspots_audit_corrected.py",
+      "original_sha256": "d53e5f68c8820d0289b738079d8d1a4ee3b2c6dd961fedf16a1713efef9cdd33",
+      "original_bytes": 58285,
+      "packaged_path": "auditors/multi-corrected.py",
+      "packaged_sha256": "d53e5f68c8820d0289b738079d8d1a4ee3b2c6dd961fedf16a1713efef9cdd33",
+      "packaged_bytes": 58285
+    },
+    {
+      "original_path": "test/rbdmk/audit_parser_correction_2026-10-10.json",
+      "original_sha256": "2c71de0bfcfe44c339cf2a7f6a3d9558cb68bc4109252791e795ad736cb1b324",
+      "original_bytes": 2054,
+      "packaged_path": "provenance/audit-parser-correction-previous.json",
+      "packaged_sha256": "2c71de0bfcfe44c339cf2a7f6a3d9558cb68bc4109252791e795ad736cb1b324",
+      "packaged_bytes": 2054
+    }
+  ],
+  "generated_files": {
+    "README.md": {
+      "sha256": "9f314fa42dc767d1dacf4fc63cbb5982f518c157c3aa420bf15c03d5a2715646",
+      "bytes": 9365
+    },
+    "summary.json": {
+      "sha256": "8f01121b8dedb1cab42d4c9c18b6c50490252d6f3271a4eca56ee295d1559205",
+      "bytes": 5811
+    },
+    "package.py": {
+      "sha256": "9e894befc15a4aed69b7df60bcd2ca40db33e2eaf221b5274533cbadcf875d23",
+      "bytes": 28872
+    },
+    ".gitattributes": {
+      "sha256": "7ff7412ba96b2160bf463bf973be308564ae41339facde76521a04bef23d5d2f",
+      "bytes": 40
+    }
+  },
+  "excluded": [
+    "Binaries",
+    "Original configuration data",
+    "Raw run logs and force snapshots",
+    "Build objects",
+    "Frozen source trees"
+  ]
+}

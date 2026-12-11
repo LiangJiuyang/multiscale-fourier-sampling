@@ -1,0 +1,63 @@
+# Finite moving-coordinate smoke test; final trajectories are not force gates.
+variable cfg index unset
+variable L index 80
+variable offset index 9000000
+variable newton index on
+variable stride index 51
+variable pressure index 0
+variable steps index 200
+variable method index sampled
+variable acc index 1e-3
+variable mesh index 0
+variable g index 0
+units real
+atom_style full
+boundary p p p
+newton ${newton}
+bond_style harmonic
+angle_style harmonic
+read_data ${cfg}
+variable root equal ${L}/4
+if "${method} == sampled" then "pair_style lj/cut/coul/rbdmk 10 10" &
+else "pair_style lj/cut/coul/long 10 10"
+pair_coeff 1 1 0.1553 3.166
+pair_coeff 2 2 0 0
+pair_coeff 1 2 0 0
+pair_modify mix geometric table 12
+if "${method} == sampled" then "kspace_style rbdmk 1e-3 ${root} 200 200 120 head 6 exchange tree" &
+else "kspace_style pppm ${acc}"
+if "${method} == pppm" then "kspace_modify diff ik order 5 mesh ${mesh} ${mesh} ${mesh} gewald ${g}"
+bond_coeff 1 1000 1
+angle_coeff 1 100 109.47
+special_bonds lj/coul 0 0 0
+neighbor 2 bin
+neigh_modify delay 0 every 1 check no
+uncompute thermo_press
+reset_timestep ${offset}
+fix shk all shake 1e-6 100 0 b 1 a 1
+velocity all create 298 743987 mom yes rot yes dist gaussian
+timestep 0.5
+fix ens all nve
+variable norm2 atom fx*fx+fy*fy+fz*fz
+variable px atom fx*cos(0.17320508075688773*id)+fy*sin(0.22360679774997897*id)+fz*cos(0.26457513110645908*id)
+variable py atom fx*sin(0.14142135623730950*id)+fy*cos(0.31622776601683794*id)+fz*sin(0.33166247903553998*id)
+variable pz atom fx*cos(0.36055512754639893*id)+fy*sin(0.41231056256176607*id)+fz*cos(0.43588989435406733*id)
+variable fxa atom fx
+variable fya atom fy
+variable fza atom fz
+compute stats all reduce sum v_norm2 v_px v_py v_pz v_fxa v_fya v_fza
+if "${pressure} == 1" then "compute pairpressure all pressure NULL pair"
+if "${pressure} == 1" then "thermo_style custom step temp pe ke etotal c_stats[1] c_stats[2] c_stats[3] c_stats[4] c_pairpressure c_pairpressure[1] c_pairpressure[2] c_pairpressure[3] c_pairpressure[4] c_pairpressure[5] c_pairpressure[6]" &
+else "thermo_style custom step temp pe ke etotal c_stats[1] c_stats[2] c_stats[3] c_stats[4]"
+thermo_modify norm no flush yes
+thermo 20
+run ${steps}
+variable pick atom id%${stride}==0
+group selected variable pick
+write_dump selected custom sample.dump id x y z fx fy fz modify sort id format float "%.17g"
+print "VERIFY_DONE energy=$(pe:%.17g) norm2=$(c_stats[1]:%.17g) px=$(c_stats[2]:%.17g) py=$(c_stats[3]:%.17g) pz=$(c_stats[4]:%.17g)"
+print "VERIFY_SUM sx=$(c_stats[5]:%.17g) sy=$(c_stats[6]:%.17g) sz=$(c_stats[7]:%.17g)"
+print "MOVING_DONE steps=${steps} finalstep=$(step:%.0f) temp=$(temp:%.17g)"
+if "${pressure} == 0" then "jump SELF done"
+print "VERIFY_PRESSURE scalar=$(c_pairpressure:%.17g) xx=$(c_pairpressure[1]:%.17g) yy=$(c_pairpressure[2]:%.17g) zz=$(c_pairpressure[3]:%.17g) xy=$(c_pairpressure[4]:%.17g) xz=$(c_pairpressure[5]:%.17g) yz=$(c_pairpressure[6]:%.17g)"
+label done

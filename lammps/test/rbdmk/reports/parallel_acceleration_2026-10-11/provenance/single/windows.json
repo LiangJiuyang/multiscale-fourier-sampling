@@ -1,0 +1,14 @@
+{
+  "80": {
+    "steps": 4600,
+    "target_s": 15,
+    "minimum_loop_s": 14.6987,
+    "fastest_pilot_ms": 3.3217200000000005
+  },
+  "160": {
+    "steps": 600,
+    "target_s": 15,
+    "minimum_loop_s": 15.455,
+    "fastest_pilot_ms": 25.528050000000004
+  }
+}

@@ -1,0 +1,94 @@
+# Identical SPC/E model; changes only pair/kspace. All paths are supplied locally.
+variable cfg index unset
+variable L index 80
+variable method index sampled
+variable acc index 1e-3
+variable mesh index 0
+variable g index 0
+variable rcut index 10
+variable tablebits index 12
+variable pf index 200
+variable pn index 120
+variable head index 6
+variable npl index 200
+variable kind index force
+variable warmup index 200
+variable steps index 1000
+variable offset index 9000000
+units real
+atom_style full
+boundary p p p
+bond_style harmonic
+angle_style harmonic
+read_data ${cfg}
+variable root equal ${L}/4
+if "${method} == ljonly" then "pair_style lj/cut 10" &
+elif "${method} == sampled || ${method} == exact" "pair_style lj/cut/coul/rbdmk 10 ${rcut}" &
+else "pair_style lj/cut/coul/long 10 ${rcut}"
+pair_coeff 1 1 0.1553 3.166
+pair_coeff 2 2 0 0
+pair_coeff 1 2 0 0
+pair_modify mix geometric
+if "${method} != ljonly" then "pair_modify table ${tablebits}"
+if "${method} == sampled" then "kspace_style rbdmk ${acc} ${root} ${npl} ${pf} ${pn} head ${head} exchange tree" &
+elif "${method} == exact" "kspace_style rbdmk ${acc} ${root} ${npl} ${pf} 0 near exact" &
+elif "${method} == pppm" "kspace_style pppm ${acc}"
+if "${method} == pppm" then "kspace_modify diff ik order 5"
+# Higher order reduces reference memory; timed candidates remain order 5.
+if "${method} == pppm && ${acc} < 1e-8" then "kspace_modify order 7"
+if "${method} == pppm && ${mesh} > 0" then "kspace_modify mesh ${mesh} ${mesh} ${mesh}"
+if "${method} == pppm && ${g} > 0" then "kspace_modify gewald ${g}"
+bond_coeff 1 1000 1
+angle_coeff 1 100 109.47
+special_bonds lj/coul 0 0 0
+neighbor 2 bin
+neigh_modify delay 0 every 1 check yes
+uncompute thermo_press
+thermo_style custom step temp pe ke etotal ecoul elong
+thermo_modify norm no flush yes
+thermo 10000
+reset_timestep ${offset}
+if "${kind} == prep" then "jump SELF prep"
+velocity all set 0 0 0
+if "${kind} == timing" then "jump SELF timing"
+if "${kind} == moments" then "jump SELF moments"
+# No SHAKE projection for force accuracy: compare the raw electrostatic force.
+run 0
+write_dump all custom forces.dump id type q x y z fx fy fz modify sort id format float "%.17g"
+print "WATER_DONE method=${method} kind=${kind}"
+jump SELF done
+label moments
+variable fx atom fx
+variable fy atom fy
+variable fz atom fz
+variable fx2 atom fx*fx
+variable fy2 atom fy*fy
+variable fz2 atom fz*fz
+timestep 0
+fix ens all nve
+fix mom all ave/atom 1 32 32 v_fx v_fy v_fz v_fx2 v_fy2 v_fz2
+dump momdump all custom 32 moments.dump id type q x y z f_mom[1] f_mom[2] f_mom[3] f_mom[4] f_mom[5] f_mom[6]
+dump_modify momdump sort id format float "%.17g"
+run 256
+print "WATER_DONE method=${method} kind=${kind}"
+jump SELF done
+label timing
+fix shk all shake 1e-6 100 0 b 1 a 1
+timestep 1e-6
+fix ens all nve
+thermo ${warmup}
+run ${warmup}
+thermo ${steps}
+run ${steps} pre no
+print "WATER_DONE method=${method} kind=${kind}"
+jump SELF done
+label prep
+fix shk all shake 1e-6 100 0 b 1 a 1
+velocity all create 298 743987 mom yes rot yes dist gaussian
+fix ens all nvt temp 298 298 100
+timestep 1
+thermo 1000
+run 20000
+write_data equilibrated.data nocoeff
+print "WATER_DONE method=${method} kind=${kind}"
+label done

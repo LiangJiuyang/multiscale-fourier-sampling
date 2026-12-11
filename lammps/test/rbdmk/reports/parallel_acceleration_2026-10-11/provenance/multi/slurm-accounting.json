@@ -1,0 +1,20 @@
+{
+  "job": "7213694",
+  "state": "COMPLETED",
+  "exit_code": "0:0",
+  "elapsed": "01:21:28",
+  "start": "2026-10-11T03:44:58",
+  "end": "2026-10-11T05:06:26",
+  "nodes": "worker[7235,7264,7266,7268]",
+  "node_count": "4",
+  "source_command": [
+    "sacct",
+    "-X",
+    "-j",
+    "7213694",
+    "--format=JobIDRaw,State,ExitCode,Elapsed,Start,End,NodeList,NNodes",
+    "-P",
+    "-n"
+  ],
+  "raw_scheduler_record": "7213694|COMPLETED|0:0|01:21:28|2026-10-11T03:44:58|2026-10-11T05:06:26|worker[7235,7264,7266,7268]|4"
+}

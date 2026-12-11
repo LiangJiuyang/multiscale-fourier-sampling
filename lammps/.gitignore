@@ -1,0 +1,98 @@
+# Prerequisites
+*.d
+
+# Compiled Object files
+*.slo
+*.lo
+*.o
+*.obj
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Linker files
+*.ilk
+
+# Debugger Files
+*.pdb
+
+# Compiled Dynamic libraries
+*.so
+*.dylib
+*.dll
+*.so.*
+
+
+# Fortran module files
+*.mod
+*.smod
+
+# Compiled Static libraries
+*.lai
+*.la
+*.a
+*.lib
+
+# Executables
+*.exe
+*.out
+*.app
+
+# Build directories
+build/
+Build/
+build-*/
+
+# CMake generated files
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+install_manifest.txt
+compile_commands.json
+
+# Temporary files
+*.tmp
+*.log
+*.bak
+*.swp
+
+# ...but a report's archived measurement output is not a temporary file. The blanket *.log
+# above silently swallowed the M7 §17 tables (they had to be `git add -f`'d after review caught
+# it), and every future report that archives a printed log would hit the same trap. Report data
+# lives in exactly one place, so un-ignore exactly that place.
+!docs/superpowers/reports/data/**/*.log
+
+# vcpkg
+vcpkg_installed/
+
+# debug information files
+*.dwo
+
+# test output & cache
+Testing/
+.cache/
+
+# Python bytecode. test/rbdmk/slurm/nodeagg_traffic.py imports parse_campaign.py as a
+# module (it reuses its loader, its CellKey and its formatter rather than re-deriving any
+# of them), which makes CPython write a __pycache__ next to them the first time it runs.
+__pycache__/
+*.py[cod]
+
+# keep the LAMMPS profile.d env templates (the *.d rule above would drop them)
+!cmake/etc/profile.d/
+
+# Claude Code local state (worktrees live under .claude/worktrees/)
+.claude/
+
+# Superpowers working state. It carried its own '*' .gitignore so only 13 files
+# were ever force-added; those moved to rbdmk_benchmark/reports/sdd on
+# 2026-09-22 and the remaining 37 MB is review diffs, logs and drafts. A copy
+# is on ceph at archive/superpowers-working-state/.
+.superpowers/
+
+# Local RBDMK cache validation builds, force dumps and Slurm campaign state.
+# Portable regression tests and compact measurement reports live in test/rbdmk.
+/test/rbdmk/cache_optimization/
+/test/rbdmk/cache_multinode/

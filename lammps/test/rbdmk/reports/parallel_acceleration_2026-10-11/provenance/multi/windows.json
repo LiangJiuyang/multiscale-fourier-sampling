@@ -1,0 +1,38 @@
+{
+  "L80.n2": {
+    "steps": 8600,
+    "target_s": 15,
+    "required_minimum_s": 10,
+    "warmup": 200,
+    "fastest_pilot_ms": 1.7812200000000002,
+    "pilot_steps": 200,
+    "minimum_loop_s": 16.426
+  },
+  "L80.n4": {
+    "steps": 10800,
+    "target_s": 15,
+    "required_minimum_s": 10,
+    "warmup": 200,
+    "fastest_pilot_ms": 1.3955449999999998,
+    "pilot_steps": 200,
+    "minimum_loop_s": 14.8102
+  },
+  "L160.n2": {
+    "steps": 1200,
+    "target_s": 15,
+    "required_minimum_s": 10,
+    "warmup": 200,
+    "fastest_pilot_ms": 13.382549999999998,
+    "pilot_steps": 200,
+    "minimum_loop_s": 15.9002
+  },
+  "L160.n4": {
+    "steps": 2000,
+    "target_s": 15,
+    "required_minimum_s": 10,
+    "warmup": 200,
+    "fastest_pilot_ms": 7.565600000000001,
+    "pilot_steps": 200,
+    "minimum_loop_s": 15.7929
+  }
+}
